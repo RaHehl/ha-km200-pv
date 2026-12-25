@@ -94,6 +94,16 @@ After the setup, Home Assistant only observes. Turn on the switch **Energy manag
 
 The surplus is your solar power minus the consumption of the whole house, **including the heat pump**. It is negative when the house uses more than the sun delivers.
 
+**Do not take the heat pump out of the consumption.** The integration knows its power from the gateway and adds it itself. Otherwise it would count twice, and the release would go on when the sun is no longer enough. An example while the heat pump is running:
+
+| | |
+|---|---|
+| Solar power | 5000 W |
+| House without the heat pump | 1000 W |
+| Heat pump | 2000 W |
+| **Your sensor:** 5000 - 1000 - 2000 | **2000 W** |
+| Available for the heat pump, calculated by the integration: 2000 + 2000 | 4000 W |
+
 Most inverters report both values. Create the sensor under **Settings > Devices & services > Helpers > Template > Sensor**, with the unit W, the device class "Power", and these two templates:
 
 **Solar power and consumption**
