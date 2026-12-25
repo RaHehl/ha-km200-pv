@@ -1,5 +1,5 @@
 mypy==2.5.0
 pytest-cov==7.1.0
 pytest-homeassistant[bluetooth]==2026.12.3
-pytest-xdist==3.8.0
+pytest-xdist==3.9.0
 ruff==0.17.8
