@@ -142,6 +142,7 @@ class Km200Client:
 def _error(status: int) -> Km200Error:
     if status in (HTTPStatus.UNAUTHORIZED, HTTPStatus.FORBIDDEN):
         return Km200AuthenticationError(f"Status {status}")
-    if status >= HTTPStatus.INTERNAL_SERVER_ERROR:
+    # The gateway is locked for a moment while it talks to another client.
+    if status == HTTPStatus.LOCKED or status >= HTTPStatus.INTERNAL_SERVER_ERROR:
         return Km200ConnectionError(f"Status {status}")
     return Km200ResponseError(f"Status {status}")

@@ -86,7 +86,7 @@ async def test_system_info(
         await client.get_system_info()
 
 
-@pytest.mark.parametrize("failure", [500, "drop", b"garbage"])
+@pytest.mark.parametrize("failure", [500, 423, "drop", b"garbage"])
 async def test_a_failed_read_is_repeated_once(
     client: Km200Client, gateway: FakeGateway, failure: int | bytes | str
 ) -> None:
@@ -100,6 +100,7 @@ async def test_a_failed_read_is_repeated_once(
     ("failures", "error"),
     [
         ([500, 500], Km200ConnectionError),
+        ([423, 423], Km200ConnectionError),
         (["drop"] * 4, Km200ConnectionError),  # aiohttp repeats each request once
         ([b"garbage", b"garbage"], Km200AuthenticationError),
         ([403], Km200AuthenticationError),

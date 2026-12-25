@@ -25,7 +25,7 @@ Heat pumps with the ID 172, for example Compress 6000 AW, Compress 7000i AW and 
 
 | Tested | Gateway | Heat pump | Result |
 |---|---|---|---|
-| Compress 7000i AW | iCom_Low_NSC_v1 (built in, "IP inside"), firmware 04.08.03 | ID 172, firmware 01.20 | Reading works, writing is not tested on a real system yet |
+| Compress 7000i AW | iCom_Low_NSC_v1 (built in, "IP inside"), firmware 04.08.03 | ID 172, firmware 01.20 | Reading and releasing power work, pairing is not tested on a real system yet |
 
 Other firmware versions should work too: every answer is checked, and nothing is written when a value is missing. Reports with the downloaded diagnostics are welcome.
 
