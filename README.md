@@ -219,6 +219,11 @@ For a bug report, download the diagnostics on the device page. They contain no p
 
 Home Assistant keeps the key of the gateway, so you can set it up again without a reset. To delete it, start the setup again and select **Delete the key**. Home Assistant only offers this while the gateway answers. The pairing itself stays in the gateway; only a reset of the gateway removes it.
 
+## Thanks
+
+- [EMS-ESP](https://github.com/emsesp/EMS-ESP32), which documents what many of the values on the heating bus mean
+- [bosch-thermostat-client](https://github.com/bosch-thermostat/bosch-thermostat-client-python), which showed how the gateway encrypts its answers
+
 ## License
 
 Apache-2.0, see [LICENSE](LICENSE).
