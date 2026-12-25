@@ -64,9 +64,18 @@ The line searches the library for the two halves of the value by the beginning o
 
 ## Installation
 
-1. Add this repository to HACS as a custom repository of the type "Integration" and install it, or copy `custom_components/km200_pv` into your `custom_components` folder.
-2. Restart Home Assistant.
-3. Go to **Settings > Devices & services**. The gateway is usually discovered by itself. Otherwise select **Add integration** and search for "PV Surplus for KM200".
+<!-- ha-marketplace:exclude-start -->
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=RaHehl&repository=ha-km200-pv&category=integration)
+
+1. Select the button above, or go to **Settings > Marketplace**, select **Add from link** and enter `RaHehl/ha-km200-pv`. The Marketplace asks you to connect GitHub if you have not done that yet.
+2. Open the repository and select **Install**.
+
+Without the Marketplace, copy `custom_components/km200_pv` into your `custom_components` folder and restart Home Assistant.
+
+<!-- ha-marketplace:exclude-end -->
+
+After installing, go to **Settings > Devices & services**. The gateway is usually discovered by itself. Otherwise select **Add integration** and search for "PV Surplus for KM200".
 
 | Connect | Pair | Recovery key |
 |---|---|---|
@@ -215,7 +224,7 @@ For a bug report, download the diagnostics on the device page. They contain no p
 ## Removal
 
 1. Turn off **Energy management**.
-2. Delete the integration under **Settings > Devices & services**, then remove it in HACS.
+2. Delete the integration under **Settings > Devices & services**, then remove it in the Marketplace.
 
 Home Assistant keeps the key of the gateway, so you can set it up again without a reset. To delete it, start the setup again and select **Delete the key**. Home Assistant only offers this while the gateway answers. The pairing itself stays in the gateway; only a reset of the gateway removes it.
 

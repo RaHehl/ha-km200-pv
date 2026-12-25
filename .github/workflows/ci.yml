@@ -36,7 +36,7 @@ jobs:
       - run: pytest -n auto --cov=custom_components --cov-branch --cov-report=term-missing --cov-fail-under=100
 
   validate:
-    name: Home Assistant and HACS
+    name: Home Assistant and Marketplace
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
