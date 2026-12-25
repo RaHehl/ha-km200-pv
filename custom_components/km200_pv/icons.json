@@ -1,0 +1,14 @@
+{
+  "entity": {
+    "sensor": {
+      "activity": { "default": "mdi:heat-pump" },
+      "available_power": { "default": "mdi:solar-power-variant" },
+      "phase": { "default": "mdi:account-switch" },
+      "released_power": { "default": "mdi:transmission-tower-export" },
+      "requested_power": { "default": "mdi:hand-extended" }
+    },
+    "switch": {
+      "energy_management": { "default": "mdi:solar-power" }
+    }
+  }
+}

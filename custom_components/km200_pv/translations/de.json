@@ -1,0 +1,225 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Dieses Gateway ist bereits eingerichtet.",
+      "already_in_progress": "Dieses Gateway wird gerade eingerichtet.",
+      "not_ipv4_address": "Nur IPv4-Adressen werden unterstützt.",
+      "not_supported": "Der Schlüssel funktioniert, aber dieses Gateway meldet keine Wärmepumpe in bekannter Form. Bitte melde das als Issue. Home Assistant behält den Schlüssel.",
+      "reauth_successful": "Der neue Schlüssel funktioniert.",
+      "reconfigure_successful": "Die neue Adresse funktioniert.",
+      "wrong_gateway": "Das ist ein anderes Gateway."
+    },
+    "error": {
+      "cannot_connect": "Das Gateway antwortet nicht. Versuche es gleich noch einmal.",
+      "invalid_answer": "Das Gerät antwortet, aber nicht wie ein unterstütztes Gateway.",
+      "invalid_key": "Das Gateway nimmt den Schlüssel nicht an.",
+      "key_not_stored": "Home Assistant konnte den Schlüssel nicht speichern, deshalb wurde nichts gesendet. Prüfe den freien Speicherplatz.",
+      "malformed_key": "Ein Schlüssel hat 64 Zeichen, 0 bis 9 und a bis f.",
+      "malformed_value": "Der Kopplungswert hat 64 Zeichen, 0 bis 9 und a bis f.",
+      "no_value": "Dieser Sensor hat gerade keinen Leistungswert.",
+      "not_confirmed": "Bestätige, dass du die Hinweise gelesen hast.",
+      "pairing_refused": "Das Gateway hat die Kopplung abgelehnt. Entweder ist schon ein anderer Controller gekoppelt, oder das Gerätepasswort ist falsch.",
+      "pairing_unanswered": "Das Gateway hat nicht geantwortet. Versuche es erneut: Es wird dasselbe Kopplungspasswort noch einmal gesendet, es geht also nichts verloren.",
+      "unknown": "Unerwarteter Fehler",
+      "wrong_value": "Das ist nicht der Kopplungswert. Kopiere ihn noch einmal vollständig."
+    },
+    "flow_title": "Gateway {name}",
+    "progress": {
+      "pairing": "Das Gateway wird gekoppelt. Das kann eine Minute dauern."
+    },
+    "step": {
+      "confirm_surplus": {
+        "description": "Aktueller Überschuss: {surplus} W\n\nSo viel bleibt gerade von der PV-Leistung übrig. Reicht die Sonne nicht, muss der Wert negativ sein.",
+        "menu_options": {
+          "finish": "Der Wert passt",
+          "surplus": "Anderen Sensor wählen"
+        },
+        "title": "Überschuss prüfen"
+      },
+      "connect": {
+        "description": "Das Gateway hat nur einen Platz für einen Controller. Ist ein anderer gekoppelt, muss das Gateway erst zurückgesetzt werden, und ein Reset löscht auch den Zugang der Heizungs-App.\n\nLeistung freigeben kann Home Assistant für Wärmepumpen mit der ID 172, zum Beispiel Compress 6000 und 7000i AW. Alle anderen beobachtet es nur.",
+        "menu_options": {
+          "forget_keys": "Gespeicherte Schlüssel dieser Adresse löschen",
+          "key": "Wiederherstellungsschlüssel eingeben",
+          "pair": "Mit dem Gerätepasswort koppeln"
+        },
+        "title": "Mit dem Gateway verbinden"
+      },
+      "key": {
+        "data": {
+          "key": "Wiederherstellungsschlüssel"
+        },
+        "data_description": {
+          "key": "Der Schlüssel, den Home Assistant beim Koppeln angezeigt hat."
+        },
+        "title": "Wiederherstellungsschlüssel"
+      },
+      "no_answer": {
+        "description": "Das Gateway antwortet nicht. Home Assistant kann deshalb nicht prüfen, ob ein gespeicherter Schlüssel passt. Mit Absenden versuchst du es noch einmal.",
+        "title": "Keine Antwort"
+      },
+      "pair": {
+        "data": {
+          "confirmed": "Ich habe die Hinweise gelesen",
+          "pairing_value": "Kopplungswert",
+          "password": "Gerätepasswort"
+        },
+        "data_description": {
+          "confirmed": "Das Gateway hat nur einen Platz für einen Controller. Nach der Kopplung lässt sich ohne Reset kein anderer mehr hinzufügen, und ein Reset löscht den Zugang der Heizungs-App.",
+          "pairing_value": "64 Zeichen aus der App.",
+          "password": "Steht auf dem Aufkleber des Gateways."
+        },
+        "description": "Das Gateway nimmt nur Controller an, die einen bestimmten Wert kennen. Er ist für alle Gateways gleich und steckt in der App Buderus MyDevice. [So findest du den Kopplungswert]({docs_url})",
+        "title": "Gateway koppeln"
+      },
+      "reauth_confirm": {
+        "description": "Das Gateway nimmt den Schlüssel nicht mehr an. Das passiert nach einem Reset des Gateways oder wenn ein anderer Controller gekoppelt wurde.\n\nKopple es neu, oder gib den Schlüssel ein, falls du einen neueren hast.",
+        "title": "Neuer Schlüssel nötig"
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "Hostname oder IP-Adresse des Gateways."
+        },
+        "title": "Adresse ändern"
+      },
+      "recovery_key": {
+        "description": "Schreibe dir diesen Schlüssel auf:\n\n`{key}`\n\nOhne Reset kommst du nur damit wieder an das Gateway. Wer ihn hat, kann die Wärmepumpe aus deinem Heimnetz steuern.",
+        "title": "Wiederherstellungsschlüssel"
+      },
+      "stored_key": {
+        "description": "Home Assistant hat noch einen funktionierenden Schlüssel für dieses Gateway aus einer früheren Einrichtung.\n\nWenn du ihn löschst und nicht aufgeschrieben hast, hilft nur noch ein Reset des Gateways.",
+        "menu_options": {
+          "forget_keys": "Schlüssel löschen",
+          "use_key": "Schlüssel verwenden"
+        },
+        "title": "Schlüssel gefunden"
+      },
+      "surplus": {
+        "data": {
+          "surplus_sensor": "Überschuss"
+        },
+        "data_description": {
+          "surplus_sensor": "PV-Leistung minus Verbrauch des ganzen Hauses samt Wärmepumpe. Negativ, wenn das Haus mehr verbraucht. Mit einem Akku nicht die Netzeinspeisung verwenden, denn der Akku verdeckt, was fehlt."
+        },
+        "title": "Überschuss"
+      },
+      "use_key": {
+        "description": "Mit Absenden versuchst du es noch einmal.",
+        "title": "Mit dem Gateway verbinden"
+      },
+      "user": {
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "Hostname oder IP-Adresse des Gateways."
+        },
+        "title": "Heizungs-Gateway"
+      }
+    }
+  },
+  "device": {
+    "heat_pump": {
+      "name": "Wärmepumpe"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "controller": {
+        "name": "Controller"
+      },
+      "fault": {
+        "name": "Störung"
+      }
+    },
+    "sensor": {
+      "activity": {
+        "name": "Betrieb",
+        "state": {
+          "cooling": "Kühlen",
+          "defrost": "Abtauen",
+          "fault": "Störung",
+          "heating": "Heizen",
+          "hot_water": "Warmwasser",
+          "off": "Aus",
+          "pool": "Pool",
+          "pool_heating": "Pool und Heizen"
+        }
+      },
+      "available_power": {
+        "name": "Verfügbare Leistung"
+      },
+      "phase": {
+        "name": "Controller-Rolle",
+        "state": {
+          "active": "Aktiv",
+          "displaced": "Anderer Controller gefunden",
+          "observing": "Beobachtet",
+          "preparing": "Bereitet sich vor",
+          "waiting": "Wartet auf den bisherigen Controller"
+        }
+      },
+      "released_power": {
+        "name": "Freigegebene Leistung"
+      },
+      "requested_power": {
+        "name": "Angeforderte Leistung"
+      }
+    },
+    "switch": {
+      "energy_management": {
+        "name": "Energiemanagement"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Das Gateway antwortet nicht."
+    },
+    "invalid_answer": {
+      "message": "Das Gateway hat unerwartet geantwortet."
+    },
+    "invalid_key": {
+      "message": "Das Gateway nimmt den Schlüssel nicht an."
+    },
+    "release_not_withdrawn": {
+      "message": "Home Assistant steuert die Wärmepumpe nicht mehr, konnte die letzte Freigabe aber nicht zurücknehmen. Die Wärmepumpe verwirft sie nach etwa vier Minuten von selbst."
+    },
+    "unsupported_heat_pump": {
+      "message": "Diese Wärmepumpe erwartet eine Freigabe womöglich in anderer Form. Home Assistant beobachtet sie deshalb nur."
+    }
+  },
+  "issues": {
+    "other_controller": {
+      "description": "Ein anderer Controller gibt der Wärmepumpe Leistung frei. Home Assistant hat sein Energiemanagement ausgeschaltet, weil sich zwei Controller gegenseitig überschreiben würden.\n\nEntferne die Wärmepumpe aus dem anderen Controller und schalte das Energiemanagement danach wieder ein.",
+      "title": "Ein anderer Controller ist aktiv"
+    }
+  },
+  "options": {
+    "error": {
+      "no_value": "Dieser Sensor hat gerade keinen Leistungswert."
+    },
+    "step": {
+      "confirm_surplus": {
+        "description": "Aktueller Überschuss: {surplus} W\n\nSo viel bleibt gerade von der PV-Leistung übrig. Reicht die Sonne nicht, muss der Wert negativ sein.",
+        "menu_options": {
+          "finish": "Der Wert passt",
+          "init": "Anderen Sensor wählen"
+        },
+        "title": "Überschuss prüfen"
+      },
+      "init": {
+        "data": {
+          "surplus_sensor": "Überschuss"
+        },
+        "data_description": {
+          "surplus_sensor": "PV-Leistung minus Verbrauch des ganzen Hauses samt Wärmepumpe. Negativ, wenn das Haus mehr verbraucht. Mit einem Akku nicht die Netzeinspeisung verwenden, denn der Akku verdeckt, was fehlt."
+        },
+        "title": "Überschuss"
+      }
+    }
+  }
+}

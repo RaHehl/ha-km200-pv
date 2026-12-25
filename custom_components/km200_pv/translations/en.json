@@ -1,0 +1,225 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "This gateway is already set up.",
+      "already_in_progress": "This gateway is already being set up.",
+      "not_ipv4_address": "Only IPv4 addresses are supported.",
+      "not_supported": "The key works, but this gateway does not report a heat pump in a known way. Please open an issue. Home Assistant keeps the key.",
+      "reauth_successful": "The new key works.",
+      "reconfigure_successful": "The new address works.",
+      "wrong_gateway": "This is a different gateway."
+    },
+    "error": {
+      "cannot_connect": "The gateway does not answer. Try again in a moment.",
+      "invalid_answer": "The device answers, but not like a supported gateway.",
+      "invalid_key": "The gateway does not accept the key.",
+      "key_not_stored": "Home Assistant could not save the key, so nothing was sent. Check the free space on the disk.",
+      "malformed_key": "A key has 64 characters, 0 to 9 and a to f.",
+      "malformed_value": "The pairing value has 64 characters, 0 to 9 and a to f.",
+      "no_value": "This sensor has no current power value.",
+      "not_confirmed": "Confirm that you have read the notes.",
+      "pairing_refused": "The gateway refused to pair. Either another controller is already paired, or the device password is wrong.",
+      "pairing_unanswered": "The gateway did not answer. Try again: the same pairing password is sent once more, so nothing is lost.",
+      "unknown": "Unexpected error",
+      "wrong_value": "This is not the pairing value. Copy it again completely."
+    },
+    "flow_title": "Gateway {name}",
+    "progress": {
+      "pairing": "Pairing with the gateway. This can take a minute."
+    },
+    "step": {
+      "confirm_surplus": {
+        "description": "Current surplus: {surplus} W\n\nThis is what is left of the solar power right now. It has to be negative when the sun is not enough.",
+        "menu_options": {
+          "finish": "The value fits",
+          "surplus": "Select another sensor"
+        },
+        "title": "Check the surplus"
+      },
+      "connect": {
+        "description": "The gateway accepts a single controller. If another one is paired, the gateway has to be reset first, and a reset also deletes the access of the heating app.\n\nHome Assistant can release power for heat pumps with the ID 172, for example Compress 6000 and 7000i AW. It only observes all others.",
+        "menu_options": {
+          "forget_keys": "Delete the stored keys of this address",
+          "key": "Enter a recovery key",
+          "pair": "Pair with the device password"
+        },
+        "title": "Connect to the gateway"
+      },
+      "key": {
+        "data": {
+          "key": "Recovery key"
+        },
+        "data_description": {
+          "key": "The key Home Assistant showed when the gateway was paired."
+        },
+        "title": "Recovery key"
+      },
+      "no_answer": {
+        "description": "The gateway does not answer, so Home Assistant cannot check if a stored key fits. Submit to try again.",
+        "title": "No answer"
+      },
+      "pair": {
+        "data": {
+          "confirmed": "I have read the notes",
+          "pairing_value": "Pairing value",
+          "password": "Device password"
+        },
+        "data_description": {
+          "confirmed": "The gateway has room for a single controller. After pairing, no other controller can be added without a reset, and a reset deletes the access of the heating app.",
+          "pairing_value": "64 characters from the app.",
+          "password": "Printed on the label of the gateway."
+        },
+        "description": "The gateway only accepts controllers that know a certain value. It is the same for all gateways and part of the Buderus MyDevice app. [How to find the pairing value]({docs_url})",
+        "title": "Pair with the gateway"
+      },
+      "reauth_confirm": {
+        "description": "The gateway does not accept the key any more. This happens after a reset of the gateway, or when another controller was paired.\n\nPair it again, or enter the key if you have a newer one.",
+        "title": "New key needed"
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "Host name or IP address of the gateway."
+        },
+        "title": "Change the address"
+      },
+      "recovery_key": {
+        "description": "Write down this key:\n\n`{key}`\n\nIt is the only way back to the gateway without a reset. Anyone who has it can control the heat pump from your home network.",
+        "title": "Recovery key"
+      },
+      "stored_key": {
+        "description": "Home Assistant still has a working key for this gateway from an earlier setup.\n\nIf you delete it and have not written it down, only a reset of the gateway helps.",
+        "menu_options": {
+          "forget_keys": "Delete the key",
+          "use_key": "Use the key"
+        },
+        "title": "Key found"
+      },
+      "surplus": {
+        "data": {
+          "surplus_sensor": "Surplus"
+        },
+        "data_description": {
+          "surplus_sensor": "Solar power minus the consumption of the whole house, including the heat pump. Negative when the house uses more. With a home battery, do not use the power fed into the grid: the battery hides what is missing."
+        },
+        "title": "Surplus"
+      },
+      "use_key": {
+        "description": "Submit to try again.",
+        "title": "Connect to the gateway"
+      },
+      "user": {
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "Host name or IP address of the gateway."
+        },
+        "title": "Heating gateway"
+      }
+    }
+  },
+  "device": {
+    "heat_pump": {
+      "name": "Heat pump"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "controller": {
+        "name": "Controller"
+      },
+      "fault": {
+        "name": "Fault"
+      }
+    },
+    "sensor": {
+      "activity": {
+        "name": "Activity",
+        "state": {
+          "cooling": "Cooling",
+          "defrost": "Defrosting",
+          "fault": "Fault",
+          "heating": "Heating",
+          "hot_water": "Hot water",
+          "off": "Off",
+          "pool": "Pool",
+          "pool_heating": "Pool and heating"
+        }
+      },
+      "available_power": {
+        "name": "Available power"
+      },
+      "phase": {
+        "name": "Controller role",
+        "state": {
+          "active": "Active",
+          "displaced": "Other controller found",
+          "observing": "Observing",
+          "preparing": "Preparing",
+          "waiting": "Waiting for the previous controller"
+        }
+      },
+      "released_power": {
+        "name": "Released power"
+      },
+      "requested_power": {
+        "name": "Requested power"
+      }
+    },
+    "switch": {
+      "energy_management": {
+        "name": "Energy management"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "The gateway does not answer."
+    },
+    "invalid_answer": {
+      "message": "The gateway sent an unexpected answer."
+    },
+    "invalid_key": {
+      "message": "The gateway does not accept the key."
+    },
+    "release_not_withdrawn": {
+      "message": "Home Assistant no longer controls the heat pump, but the last release could not be withdrawn. The heat pump drops it by itself after about four minutes."
+    },
+    "unsupported_heat_pump": {
+      "message": "This heat pump may expect a release in another form, so Home Assistant only observes it."
+    }
+  },
+  "issues": {
+    "other_controller": {
+      "description": "Another controller releases power for the heat pump. Home Assistant has turned off its energy management, because two controllers would overwrite each other.\n\nRemove the heat pump from the other controller, then turn on the energy management again.",
+      "title": "Another controller is active"
+    }
+  },
+  "options": {
+    "error": {
+      "no_value": "This sensor has no current power value."
+    },
+    "step": {
+      "confirm_surplus": {
+        "description": "Current surplus: {surplus} W\n\nThis is what is left of the solar power right now. It has to be negative when the sun is not enough.",
+        "menu_options": {
+          "finish": "The value fits",
+          "init": "Select another sensor"
+        },
+        "title": "Check the surplus"
+      },
+      "init": {
+        "data": {
+          "surplus_sensor": "Surplus"
+        },
+        "data_description": {
+          "surplus_sensor": "Solar power minus the consumption of the whole house, including the heat pump. Negative when the house uses more. With a home battery, do not use the power fed into the grid: the battery hides what is missing."
+        },
+        "title": "Surplus"
+      }
+    }
+  }
+}

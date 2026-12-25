@@ -1,0 +1,15 @@
+{
+  "domain": "km200_pv",
+  "name": "PV Surplus for KM200",
+  "codeowners": ["@RaHehl"],
+  "config_flow": true,
+  "documentation": "https://github.com/RaHehl/ha-km200-pv",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/RaHehl/ha-km200-pv/issues",
+  "requirements": [],
+  "version": "0.1.0",
+  "zeroconf": [
+    { "type": "_http._tcp.local.", "name": "icom [[]gateway_*" }
+  ]
+}
